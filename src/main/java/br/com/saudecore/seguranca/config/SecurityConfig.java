@@ -30,10 +30,13 @@ public class SecurityConfig {
 
     // Rotas públicas — não precisam de token
     private static final String[] ROTAS_PUBLICAS = {
-            "/api/auth/**",
+    		"/api/auth/**",
             "/v3/api-docs/**",
+            "/v3/api-docs",
             "/swagger-ui/**",
             "/swagger-ui.html",
+            "/swagger-resources/**",
+            "/webjars/**",
             "/actuator/health"
     };
 
@@ -42,6 +45,8 @@ public class SecurityConfig {
         http
             // Desabilita CSRF — desnecessário em APIs REST com JWT
             .csrf(AbstractHttpConfigurer::disable)
+            
+            .cors(cors -> {}) // <- adicione esta linha
 
             // Define rotas públicas e protegidas
             .authorizeHttpRequests(auth -> auth

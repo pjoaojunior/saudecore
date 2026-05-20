@@ -28,3 +28,10 @@ saudecore:
   jwt:
     secret: 5a8d3f2c1e7b4a9d6c0f8e2b5a3d1c7e9f4b2a6d8c0e3f1b5a9d2c4e7f0b3a1
     expiracao-ms: 86400000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+  api-docs:
+    path: /v3/api-docs
